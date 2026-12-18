@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download BroilerTrack</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 12vh auto; padding: 0 1rem; text-align: center; color: #1f2937; }
+    a.btn { display: inline-block; padding: .9rem 1.8rem; background: #16a34a; color: #fff; border-radius: 8px; text-decoration: none; font-size: 1.1rem; }
+    small, p { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <h1>BroilerTrack</h1>
+  <p>Poultry farm management for Windows</p>
+  <p><a id="dl" class="btn" href="https://github.com/heckerdev12/Broilertrack-releases/releases/latest">Download</a></p>
+  <p id="ver"><small>Loading latest version…</small></p>
+  <p><small>If Windows shows "protected your PC", click <b>More info</b> then <b>Run anyway</b>.</small></p>
+  <script>
+    fetch("https://api.github.com/repos/heckerdev12/Broilertrack-releases/releases/latest")
+      .then(r => r.json())
+      .then(rel => {
+        const exe = rel.assets.find(a => a.name.endsWith("-setup.exe"));
+        if (!exe) return;
+        document.getElementById("dl").href = exe.browser_download_url;
+        document.getElementById("dl").textContent = "Download for Windows";
+        document.getElementById("ver").innerHTML =
+          "<small>Version " + rel.tag_name.replace(/^v/, "") + " · " + (exe.size / 1048576).toFixed(1) + " MB</small>";
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
