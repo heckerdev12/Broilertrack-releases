@@ -2,7 +2,7 @@
 
 BroilerTrack is a desktop application for tracking and managing broiler operations. It gives you a simple, dedicated workspace for recording and monitoring day-to-day production information.
 
-[![Latest release](https://img.shields.io/github/v/release/heckerdev12/Broilertrack-releases?label=latest%20version&color=16a34a)](https://github.com/heckerdev12/Broilertrack-releases/releases/latest)
+[![Latest version](https://img.shields.io/github/v/release/heckerdev12/Broilertrack-releases?label=latest%20version)](https://github.com/heckerdev12/Broilertrack-releases/releases/latest)
 
 ## Download (Windows)
 
